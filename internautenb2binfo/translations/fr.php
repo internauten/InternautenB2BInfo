@@ -22,3 +22,6 @@ $_MODULE['<{internautenb2binfo}prestashop>internautenb2binfo_89850fde9cbf081b89b
 $_MODULE['<{internautenb2binfo}prestashop>displayproductpriceblock_3aa0f3cc40b36a33a804075241ab3c56'] = 'Cet article n\'a pas de prix pour les revendeurs. Ajoutez l\'article dans la quantité souhaitée au panier et choisissez « Demander une offre » comme moyen de paiement lors de la commande.';
 $_MODULE['<{internautenb2binfo}prestashop>displayproductpriceblock_e545bb74dcb36c1382aee29f7b829659'] = 'Prix conseillé (TTC) :';
 $_MODULE['<{internautenb2binfo}prestashop>displayproductpriceblock_2852dcec6cdb4082efa4003f8e1497c8'] = 'Votre marge :';
+$_MODULE['<{internautenb2binfo}prestashop>displayproductpriceblock_11bca5941cb439cd23c93140a0959114'] = 'Stock :';
+$_MODULE['<{internautenb2binfo}prestashop>displayproductpriceblock_fcebe56087b9373f15514831184fa572'] = 'En stock';
+$_MODULE['<{internautenb2binfo}prestashop>displayproductpriceblock_b55197a49e8c4cd8c314bc2aa39d6feb'] = 'Rupture de stock';

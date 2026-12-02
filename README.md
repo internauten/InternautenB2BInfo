@@ -16,6 +16,7 @@ A PrestaShop module that displays custom text on product pages for customers bel
 - Display custom messages on product pages based on customer group membership
 - Displays Text only if there is no reduction for this group
 - Displays the original selling price (default customer group, without the group's specific price) if there is a reduction
+- Shows the stock level on the product page for the configured group: the exact quantity up to 24, above that only "In stock"
 - Easy configuration via module settings
 - Enable/disable functionality
 - Responsive Bootstrap styling
@@ -53,6 +54,16 @@ If these conditions are met, the output depends on the product's price:
   Below it, the customer's margin is displayed ("Your margin: …"): the net RRP minus the net price the customer actually pays (including group reductions and specific prices). Both prices are excl. VAT, because resellers can reclaim input VAT and owe output VAT on resale. The margin is hidden if it is zero or negative.
 
 In all other cases (module disabled, guest, other default group) the module renders nothing.
+
+### Stock level
+
+The module also uses the `displayProductPriceBlock` hook (`after_price`, product page and quick view only) to show the stock level of the selected product combination ("Stock: …") under the same conditions (module enabled, logged-in customer whose default group is the configured group). It requires stock management to be enabled in the shop.
+
+- Stock from 1 to 24: the exact quantity.
+- Stock of 25 or more: the text "In stock".
+- Stock of 0 or less: the text "Out of stock".
+
+The threshold is the constant `InternautenB2BInfo::STOCK_EXACT_MAX`.
 
 ## Release via GitHub Actions
 

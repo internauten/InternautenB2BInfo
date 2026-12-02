@@ -17,11 +17,14 @@ if (!defined('_PS_VERSION_')) {
 
 class InternautenB2BInfo extends Module
 {
+    // Up to this quantity the exact stock is shown; above it only "In stock".
+    public const STOCK_EXACT_MAX = 24;
+
     public function __construct()
     {
         $this->name = 'internautenb2binfo';
         $this->tab = 'pricing_promotion';
-        $this->version = '1.3.0';
+        $this->version = '1.4.1';
         $this->author = 'die.internauten.ch';
         $this->need_instance = 0;
         $this->ps_versions_compliancy = [
@@ -224,18 +227,9 @@ class InternautenB2BInfo extends Module
             return '';
         }
 
-        // Get current customer
         $context = Context::getContext();
 
-        if (!$context->customer || !$context->customer->isLogged()) {
-            return '';
-        }
-
-        // Get configured group ID
-        $targetGroupId = (int) Configuration::get('INTERNAUTENB2BINFO_GROUP_ID');
-
-        // Check if customer's main (default) group matches target group
-        if ((int) $context->customer->id_default_group !== $targetGroupId) {
+        if (!$this->isTargetGroupCustomer($context)) {
             return '';
         }
 
@@ -304,8 +298,47 @@ class InternautenB2BInfo extends Module
             'regular_price' => $regularPrice,
             'price_diff' => $priceDiff,
         ]);
+        $this->assignStockInfo([
+            'id_product' => (int) ($presentedProduct['id_product'] ?? 0),
+            'id_product_attribute' => (int) ($presentedProduct['id_product_attribute'] ?? 0),
+        ]);
 
         return $this->display(__FILE__, 'views/templates/hook/displayproductpriceblock.tpl');
+    }
+
+    // Stock info for the product page and quick view; the theme-independent price block hook is used for it.
+    private function assignStockInfo(array $presentedProductIds): void
+    {
+        $this->context->smarty->assign(['stock_show' => false, 'stock_quantity' => null, 'stock_available' => false]);
+
+        $controller = $this->context->controller;
+        if (!Configuration::get('PS_STOCK_MANAGEMENT') || !$controller instanceof ProductController) {
+            return;
+        }
+
+        $idProduct = $presentedProductIds['id_product'];
+        // Related-product miniatures on the product page also fire this hook; only the shown product gets stock info.
+        if ($idProduct <= 0 || $idProduct !== (int) Tools::getValue('id_product')) {
+            return;
+        }
+
+        $quantity = (int) StockAvailable::getQuantityAvailableByProduct($idProduct, $presentedProductIds['id_product_attribute']);
+
+        $this->context->smarty->assign([
+            'stock_show' => true,
+            'stock_quantity' => $quantity > 0 && $quantity <= self::STOCK_EXACT_MAX ? $quantity : null,
+            'stock_available' => $quantity > 0,
+        ]);
+    }
+
+    // True if the logged-in customer's main (default) group is the configured B2B group.
+    private function isTargetGroupCustomer(Context $context): bool
+    {
+        if (!$context->customer || !$context->customer->isLogged()) {
+            return false;
+        }
+
+        return (int) $context->customer->id_default_group === (int) Configuration::get('INTERNAUTENB2BINFO_GROUP_ID');
     }
 
     /**

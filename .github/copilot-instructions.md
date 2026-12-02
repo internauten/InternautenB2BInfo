@@ -84,6 +84,9 @@ Do not add headers to existing files only because you modified them. Exempt: the
 ## Local development environment
 
 - Docker Compose project: `../WoWGetPrestaLocal/docker-compose.yml`. Run `docker compose` commands from `../WoWGetPrestaLocal`.
+- Related repositories (siblings of this repo, read them when you need context):
+  - `../WoWGetPrestaLocal`: the full local shop code (PrestaShop core, modules, themes) and the description of the Docker environment.
+  - `../wowtheme`: the active child theme `warehousechild` (parent theme: `warehouse`), including `sync-theme.sh`, which syncs the child theme into the shop.
 - Services / containers: `db` (`wow-presta-db`, MariaDB), `php` (`wow-presta-php`, PHP-FPM), `nginx` (`wow-presta-nginx`).
 - Front office: `http://localhost:8081`. The back office URL, DB credentials, and DB name are in `AGENTS.local.md` (not committed); read it when needed.
 - The `internautenb2binfo/` folder is mounted into the shop via Docker volume at `modules/internautenb2binfo`, so file changes are live without copying.

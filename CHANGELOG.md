@@ -6,6 +6,18 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.4.1] - 2026-12-02
+
+### Changed
+
+- The product page stock level is now rendered through the price block hook (`displayProductPriceBlock`) instead of `displayProductAdditionalInfo`, because the latter produced no output in the Warehouse child theme. The upgrade script unregisters the unused hook.
+
+## [1.4.0] - 2026-12-02
+
+### Added
+
+- The product page shows the stock level to customers of the configured group: the exact quantity up to 24, above that "In stock", and "Out of stock" at zero or below.
+
 ## [1.2.0] - 2026-10-15
 
 ### Added

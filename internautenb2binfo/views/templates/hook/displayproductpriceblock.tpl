@@ -18,3 +18,15 @@
         <span>{l s='Your margin:' mod='internautenb2binfo'} {$price_diff}</span>
     {/if}
 {/if}
+{if isset($stock_show) && $stock_show}
+    <div class="b2binfo-stock mt-2">
+        <strong>{l s='Stock:' mod='internautenb2binfo'}</strong>
+        {if isset($stock_quantity) && $stock_quantity !== null}
+            {$stock_quantity|intval}
+        {elseif $stock_available}
+            {l s='In stock' mod='internautenb2binfo'}
+        {else}
+            {l s='Out of stock' mod='internautenb2binfo'}
+        {/if}
+    </div>
+{/if}

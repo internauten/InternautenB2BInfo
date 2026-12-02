@@ -22,3 +22,6 @@ $_MODULE['<{internautenb2binfo}prestashop>internautenb2binfo_89850fde9cbf081b89b
 $_MODULE['<{internautenb2binfo}prestashop>displayproductpriceblock_3aa0f3cc40b36a33a804075241ab3c56'] = 'This item has no price for resellers. Add the item in the desired quantity to the shopping cart and select "Request a quote" as the payment method when ordering.';
 $_MODULE['<{internautenb2binfo}prestashop>displayproductpriceblock_e545bb74dcb36c1382aee29f7b829659'] = 'RRP (incl. VAT):';
 $_MODULE['<{internautenb2binfo}prestashop>displayproductpriceblock_2852dcec6cdb4082efa4003f8e1497c8'] = 'Your margin:';
+$_MODULE['<{internautenb2binfo}prestashop>displayproductpriceblock_11bca5941cb439cd23c93140a0959114'] = 'Stock:';
+$_MODULE['<{internautenb2binfo}prestashop>displayproductpriceblock_fcebe56087b9373f15514831184fa572'] = 'In stock';
+$_MODULE['<{internautenb2binfo}prestashop>displayproductpriceblock_b55197a49e8c4cd8c314bc2aa39d6feb'] = 'Out of stock';
