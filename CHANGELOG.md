@@ -6,6 +6,12 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.4.2] - 2026-12-02
+
+### Fixed
+
+- The group message icon no longer relies on the Material Icons font, which is not available in the theme; it is now an inline SVG.
+
 ## [1.4.1] - 2026-12-02
 
 ### Changed

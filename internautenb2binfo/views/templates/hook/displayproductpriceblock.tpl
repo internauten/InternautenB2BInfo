@@ -5,7 +5,7 @@
  *}
 {if isset($group_message) && $group_message}
     <div class="group-price-text alert alert-info" style="margin-top: 10px;">
-        <i class="material-icons" title="{l s='Special pricing for your group extended' mod='internautenb2binfo'}">info</i>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" style="vertical-align: middle;" role="img" aria-label="{l s='Special pricing for your group extended' mod='internautenb2binfo'}"><title>{l s='Special pricing for your group extended' mod='internautenb2binfo'}</title><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
         <span>{$group_message nofilter}</span>
     </div>
 {/if}
